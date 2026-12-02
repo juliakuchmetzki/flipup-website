@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -181,6 +181,7 @@
           <p class="lede">Es gibt keine Staffelung, keine Setup-Gebühr und keine Provision auf das, was du verkaufst. Du zahlst allein für den Zugang zur Gruppe, den kompletten Gewinn aus deinem Verkauf behältst du selbst.</p>
         </div>
         <div class="pricing-card reveal">
+          <span class="pricing-badge">Aktuell ausgebucht</span>
           <div class="pricing-price">
             <span class="pricing-amount">50&nbsp;€</span>
             <span class="pricing-period">netto / Monat</span>
@@ -193,13 +194,79 @@
             <li>Direkter Austausch mit uns bei Fragen</li>
             <li>Monatlich kündbar, ohne Mindestlaufzeit</li>
           </ul>
-          <a class="button button-block" href="https://buy.stripe.com/bJefZj2SH6vlgEM9r18k802" target="_blank" rel="noopener">Jetzt Mitgliedschaft abschließen</a>
-          <a class="button button-discord" href="https://discord.gg/VjVJKsM6pp" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0015.6 3l-.3.6a14 14 0 014.2 1.6 16 16 0 00-15 0A14 14 0 018.7 3.6L8.4 3a19.6 19.6 0 00-4.7 1.4C1 9 .3 13.5.6 18a19.8 19.8 0 006 3l.9-1.5a12.7 12.7 0 01-2-1c.2-.1.3-.3.5-.4a14.1 14.1 0 0012 0l.5.4a12.7 12.7 0 01-2 1L17.4 21a19.7 19.7 0 006-3c.4-5.2-1-9.7-3.1-13.6zM8.5 15.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2z"/></svg>
-            Discord-Server beitreten
-          </a>
+          <a class="button button-block" href="#warteliste">Auf die Warteliste</a>
           <p class="pricing-legal-link"><a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsrecht &amp; Widerrufsformular</a></p>
         </div>
+      </div>
+    </section>
+
+    <section id="warteliste" class="section waitlist alt">
+      <div class="section-divider"></div>
+      <div class="container waitlist-grid">
+        <div class="waitlist-copy reveal">
+          <p class="section-label">Warteliste</p>
+          <h2>Aktuell sind alle Plätze vergeben.</h2>
+          <p class="lede">Neue Mitglieder nehmen wir nur noch über diese Warteliste auf. Füll das Formular aus, wir melden uns, sobald wieder ein Platz frei wird.</p>
+        </div>
+        <form class="waitlist-form reveal" id="waitlist-form">
+          <input type="hidden" name="access_key" value="a005b5ab-7905-478a-b794-3e7efb199d5d">
+          <input type="hidden" name="subject" value="Neue Bewerbung auf die FlipUp-Warteliste">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="seit_wann">
+          <input type="hidden" name="plattformen">
+          <input type="hidden" name="gehoert_von">
+
+          <div class="contact-form-row">
+            <div>
+              <label for="wl-name">Vor- und Nachname</label>
+              <input type="text" id="wl-name" name="name" placeholder="Max Mustermann" required>
+            </div>
+            <div>
+              <label for="wl-alter">Alter</label>
+              <input type="number" id="wl-alter" name="alter" placeholder="z. B. 24" min="14" max="99" required>
+            </div>
+          </div>
+
+          <label>Seit wann resellst du?</label>
+          <div class="pill-group" data-field="seit_wann" data-mode="single">
+            <button type="button" class="pill">Noch gar nicht</button>
+            <button type="button" class="pill">&lt; 1 Jahr</button>
+            <button type="button" class="pill">2–3 Jahre</button>
+            <button type="button" class="pill">4+ Jahre</button>
+          </div>
+
+          <label>Auf welchen Plattformen verkaufst du schon?</label>
+          <div class="pill-group" data-field="plattformen" data-mode="multi">
+            <button type="button" class="pill">Noch keiner</button>
+            <button type="button" class="pill">eBay</button>
+            <button type="button" class="pill">Kaufland</button>
+            <button type="button" class="pill">Amazon</button>
+            <button type="button" class="pill">Kleinanzeigen</button>
+          </div>
+
+          <label for="wl-discord">Discord-Tag</label>
+          <input type="text" id="wl-discord" name="discord" placeholder="z. B. sergeji." required>
+
+          <label>Von wo hast du von uns gehört?</label>
+          <div class="pill-group" data-field="gehoert_von" data-mode="single">
+            <button type="button" class="pill">Webseite</button>
+            <button type="button" class="pill">X oder Instagram</button>
+            <button type="button" class="pill">Freunde und Kollegen</button>
+            <button type="button" class="pill">Sonstiges</button>
+          </div>
+
+          <label class="waitlist-checkbox">
+            <input type="checkbox" required>
+            <span>Ich bestätige, dass ich mindestens 18 Jahre alt bin oder mit Zustimmung meiner Erziehungsberechtigten handle.</span>
+          </label>
+          <label class="waitlist-checkbox">
+            <input type="checkbox" required>
+            <span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Bewerbung zu.</span>
+          </label>
+
+          <button type="submit" class="button button-block" id="wl-submit">Jetzt bewerben</button>
+          <p class="contact-form-status" id="wl-status" role="status"></p>
+        </form>
       </div>
     </section>
 
@@ -372,6 +439,81 @@
     }
     updateNavScroll();
     window.addEventListener('scroll', updateNavScroll, { passive: true });
+  </script>
+
+  <script>
+    document.querySelectorAll('.pill-group').forEach(function (group) {
+      var hiddenInput = document.querySelector('input[type="hidden"][name="' + group.dataset.field + '"]');
+      var mode = group.dataset.mode;
+      group.querySelectorAll('.pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          if (mode === 'single') {
+            group.querySelectorAll('.pill').forEach(function (p) { p.classList.remove('active'); });
+            pill.classList.add('active');
+          } else {
+            pill.classList.toggle('active');
+          }
+          var selected = [];
+          group.querySelectorAll('.pill.active').forEach(function (p) { selected.push(p.textContent); });
+          hiddenInput.value = selected.join(', ');
+        });
+      });
+    });
+
+    var waitlistForm = document.getElementById('waitlist-form');
+    if (waitlistForm) {
+      waitlistForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var statusEl = document.getElementById('wl-status');
+        var submitBtn = document.getElementById('wl-submit');
+
+        var pillGroups = waitlistForm.querySelectorAll('.pill-group');
+        for (var i = 0; i < pillGroups.length; i++) {
+          var field = pillGroups[i].dataset.field;
+          var hidden = waitlistForm.querySelector('input[type="hidden"][name="' + field + '"]');
+          if (!hidden.value) {
+            statusEl.textContent = 'Bitte beantworte alle Fragen oben.';
+            statusEl.className = 'contact-form-status error';
+            pillGroups[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+        }
+
+        var formData = new FormData(waitlistForm);
+        var object = {};
+        formData.forEach(function (value, key) { object[key] = value; });
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird gesendet …';
+        statusEl.textContent = '';
+        statusEl.className = 'contact-form-status';
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(object)
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data.success) {
+              waitlistForm.reset();
+              waitlistForm.querySelectorAll('.pill.active').forEach(function (p) { p.classList.remove('active'); });
+              statusEl.textContent = 'Danke, deine Bewerbung ist angekommen! Wir melden uns, sobald ein Platz frei wird.';
+              statusEl.className = 'contact-form-status success';
+            } else {
+              throw new Error(data.message || 'Unbekannter Fehler');
+            }
+          })
+          .catch(function () {
+            statusEl.textContent = 'Senden hat nicht geklappt. Schreib uns gerne direkt über den Discord-Server.';
+            statusEl.className = 'contact-form-status error';
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Jetzt bewerben';
+          });
+      });
+    }
   </script>
 
 </body>

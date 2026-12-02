@@ -484,11 +484,25 @@ h1, h2, h3 {
 }
 
 .pricing-card {
+  position: relative;
   background: var(--text);
   border-radius: 24px;
   padding: 40px 36px;
   color: #fff;
   box-shadow: 0 30px 60px -24px rgba(34, 21, 18, 0.35);
+}
+
+.pricing-badge {
+  display: inline-block;
+  background: rgba(227, 64, 42, 0.18);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
 }
 
 .pricing-price {
@@ -560,6 +574,123 @@ h1, h2, h3 {
 .pricing-legal-link a:hover {
   color: rgba(255, 255, 255, 0.8);
 }
+
+/* Waitlist */
+
+.waitlist-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.waitlist-copy h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin: 14px 0 16px;
+}
+
+.waitlist-form {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 24px 48px -28px rgba(34, 21, 18, 0.2);
+}
+
+.waitlist-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 14px 0 6px;
+}
+
+.waitlist-form input[type="text"],
+.waitlist-form input[type="number"] {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pill {
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--accent);
+}
+
+.pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.waitlist-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+.waitlist-checkbox input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.waitlist-checkbox a {
+  color: var(--accent-ink);
+}
+
+.waitlist-form .button {
+  margin-top: 22px;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact-form-status {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  min-height: 1.3em;
+}
+
+.contact-form-status.success { color: var(--accent-ink); }
+.contact-form-status.error { color: #b3261e; }
+
+
 
 /* Founder section */
 
@@ -834,6 +965,7 @@ h1, h2, h3 {
 @media (max-width: 900px) {
   .why-grid,
   .pricing-grid,
+  .waitlist-grid,
   .founder-grid,
   .network-grid {
     grid-template-columns: 1fr;
@@ -850,4 +982,6 @@ h1, h2, h3 {
   .timeline-item { grid-template-columns: 40px 1fr; }
   .timeline-num { width: 40px; height: 40px; font-size: 1rem; }
   .timeline-item:not(:last-child)::before { left: 19px; }
+  .contact-form-row { grid-template-columns: 1fr; }
+  .waitlist-form { padding: 24px; }
 }

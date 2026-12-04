@@ -10,10 +10,19 @@
 <meta property="og:description" content="Deals aus eBay, Kaufland und Amazon, gefunden über Custom-Monitore und manuelle Suche. Bewusst klein gehalten auf unter 20 Mitglieder.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://flipupde.de/">
+<meta property="og:image" content="https://flipupde.de/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FlipUp: Wir finden die Deals. Du machst die Marge.">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FlipUp, exklusive Deal-Gruppe für Reseller">
+<meta name="twitter:description" content="Deals aus eBay, Kaufland und Amazon, gefunden über Custom-Monitore und manuelle Suche. Bewusst klein gehalten auf unter 20 Mitglieder.">
+<meta name="twitter:image" content="https://flipupde.de/assets/og-image.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=23">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +46,10 @@
         <img src="assets/logo.png" alt="FlipUp Logo" class="brand-logo">
         FlipUp
       </a>
-      <nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-menu">
         <a href="#proof">Beweise</a>
         <a href="#deals">Deals</a>
         <a href="#how">Ablauf</a>
@@ -65,34 +77,34 @@
     <section id="proof" class="strip-section">
       <div class="strip">
         <div class="strip-track">
-          <img src="assets/deal-1.webp" alt="Palette mit Deal-Ware" class="strip-photo">
-          <img src="assets/deal-4.webp" alt="Amazon-Pakete" class="strip-photo">
-          <img src="assets/success/success-1.jpg" alt="Gestapelte Kartons" class="strip-photo">
-          <img src="assets/deal-9.webp" alt="Akku-Sets aufgebaut" class="strip-photo">
-          <img src="assets/success/success-2.jpg" alt="Wagen voller Pakete" class="strip-photo">
-          <img src="assets/deal-13.webp" alt="Pakete im Transportwagen" class="strip-photo">
-          <img src="assets/success/success-3.jpg" alt="Zwei Wagen mit Ware" class="strip-photo">
-          <img src="assets/success/success-4.jpg" alt="Lagerecke voller Kartons" class="strip-photo">
-          <img src="assets/success/success-5.jpg" alt="Palette mit Paketen" class="strip-photo">
-          <img src="assets/success/success-6.jpg" alt="Gestapelte eBay-Pakete in der Ecke" class="strip-photo">
-          <img src="assets/success/success-7.jpg" alt="Amazon-Pakete auf dem Transportwagen" class="strip-photo">
-          <img src="assets/success/success-8.jpg" alt="Leifheit-Wäscheständer im Regal" class="strip-photo">
-          <img src="assets/success/success-9.jpg" alt="Lego- und Pokémon-Boxen gestapelt" class="strip-photo">
-          <img src="assets/success/success-10.jpg" alt="Einkaufswagen voller Parkside-Werkzeuge" class="strip-photo">
-          <img src="assets/deal-1.webp" alt="Palette mit Deal-Ware" class="strip-photo">
-          <img src="assets/deal-4.webp" alt="Amazon-Pakete" class="strip-photo">
-          <img src="assets/success/success-1.jpg" alt="Gestapelte Kartons" class="strip-photo">
-          <img src="assets/deal-9.webp" alt="Akku-Sets aufgebaut" class="strip-photo">
-          <img src="assets/success/success-2.jpg" alt="Wagen voller Pakete" class="strip-photo">
-          <img src="assets/deal-13.webp" alt="Pakete im Transportwagen" class="strip-photo">
-          <img src="assets/success/success-3.jpg" alt="Zwei Wagen mit Ware" class="strip-photo">
-          <img src="assets/success/success-4.jpg" alt="Lagerecke voller Kartons" class="strip-photo">
-          <img src="assets/success/success-5.jpg" alt="Palette mit Paketen" class="strip-photo">
-          <img src="assets/success/success-6.jpg" alt="Gestapelte eBay-Pakete in der Ecke" class="strip-photo">
-          <img src="assets/success/success-7.jpg" alt="Amazon-Pakete auf dem Transportwagen" class="strip-photo">
-          <img src="assets/success/success-8.jpg" alt="Leifheit-Wäscheständer im Regal" class="strip-photo">
-          <img src="assets/success/success-9.jpg" alt="Lego- und Pokémon-Boxen gestapelt" class="strip-photo">
-          <img src="assets/success/success-10.jpg" alt="Einkaufswagen voller Parkside-Werkzeuge" class="strip-photo">
+          <img src="assets/strip/deal-1.webp?v=1" alt="Palette mit Deal-Ware" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/deal-4.webp?v=1" alt="Amazon-Pakete" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-1.webp?v=1" alt="Gestapelte Kartons" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/deal-9.webp?v=1" alt="Akku-Sets aufgebaut" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-2.webp?v=1" alt="Wagen voller Pakete" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/deal-13.webp?v=1" alt="Pakete im Transportwagen" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-3.webp?v=1" alt="Zwei Wagen mit Ware" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-4.webp?v=1" alt="Lagerecke voller Kartons" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-5.webp?v=1" alt="Palette mit Paketen" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-6.webp?v=1" alt="Gestapelte eBay-Pakete in der Ecke" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-7.webp?v=1" alt="Amazon-Pakete auf dem Transportwagen" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-8.webp?v=1" alt="Leifheit-Wäscheständer im Regal" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-9.webp?v=1" alt="Lego- und Pokémon-Boxen gestapelt" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/success-10.webp?v=1" alt="Einkaufswagen voller Parkside-Werkzeuge" class="strip-photo" width="440" height="560" decoding="async">
+          <img src="assets/strip/deal-1.webp?v=1" alt="Palette mit Deal-Ware" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/deal-4.webp?v=1" alt="Amazon-Pakete" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-1.webp?v=1" alt="Gestapelte Kartons" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/deal-9.webp?v=1" alt="Akku-Sets aufgebaut" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-2.webp?v=1" alt="Wagen voller Pakete" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/deal-13.webp?v=1" alt="Pakete im Transportwagen" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-3.webp?v=1" alt="Zwei Wagen mit Ware" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-4.webp?v=1" alt="Lagerecke voller Kartons" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-5.webp?v=1" alt="Palette mit Paketen" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-6.webp?v=1" alt="Gestapelte eBay-Pakete in der Ecke" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-7.webp?v=1" alt="Amazon-Pakete auf dem Transportwagen" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-8.webp?v=1" alt="Leifheit-Wäscheständer im Regal" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-9.webp?v=1" alt="Lego- und Pokémon-Boxen gestapelt" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
+          <img src="assets/strip/success-10.webp?v=1" alt="Einkaufswagen voller Parkside-Werkzeuge" class="strip-photo" width="440" height="560" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
@@ -691,6 +703,23 @@
         if (entries[0].isIntersecting && !running) { running = true; loop(); }
       }, { threshold: 0.3 });
       fio.observe(feed);
+    })();
+  </script>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('site-nav');
+      if (!toggle) return;
+      function setOpen(open) {
+        nav.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      }
+      toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('menu-open')); });
+      document.querySelectorAll('#site-menu a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
     })();
   </script>
 </body>

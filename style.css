@@ -321,6 +321,102 @@ h1, h2, h3 {
   .strip-track { animation: none; }
 }
 
+/* Deal posts marquee */
+
+.deals {
+  text-align: center;
+  padding-bottom: 72px;
+}
+
+.deals-head h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+
+.deals-head .lede {
+  margin: 0 auto 28px;
+}
+
+.social-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -14px rgba(34, 21, 18, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px rgba(34, 21, 18, 0.6);
+}
+
+.social-x,
+.social-tiktok { background: #111; }
+
+.social-instagram {
+  background: linear-gradient(45deg, #f9a03f 0%, #e1306c 55%, #833ab4 100%);
+}
+
+.deals-marquee {
+  display: flex;
+  overflow: hidden;
+  padding: 8px 0 24px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.deals-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 18px;
+  padding-right: 18px;
+  animation: deals-scroll 80s linear infinite;
+}
+
+.deals-marquee:hover .deals-track {
+  animation-play-state: paused;
+}
+
+.deal-post {
+  width: 260px;
+  height: 260px;
+  border-radius: 16px;
+  box-shadow: 0 18px 34px -20px rgba(34, 21, 18, 0.45);
+  flex-shrink: 0;
+}
+
+@keyframes deals-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@media (max-width: 640px) {
+  .deal-post { width: 200px; height: 200px; }
+  .deals-track { gap: 12px; padding-right: 12px; animation-duration: 60s; }
+  .social-pills { gap: 8px; }
+  .social-pill { padding: 9px 14px; font-size: 0.88rem; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deals-track { animation: none; }
+  .deals-marquee { overflow-x: auto; }
+}
+
 /* Sections */
 
 .section {

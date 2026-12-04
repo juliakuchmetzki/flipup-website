@@ -486,6 +486,10 @@ h1, h2, h3 {
   font-size: 0.9rem;
   display: flex;
   flex-direction: column;
+  zoom: 0.8;
+  width: 100%;
+  max-width: 640px;
+  justify-self: end;
 }
 
 .discord-head {
@@ -646,6 +650,7 @@ h1, h2, h3 {
 
 @media (max-width: 900px) {
   .feed-grid { grid-template-columns: 1fr; gap: 36px; }
+  .discord { justify-self: center; }
 }
 
 @media (max-width: 600px) {

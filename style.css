@@ -287,15 +287,15 @@ h1, h2, h3 {
 .hero-glow span {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.35;
+  filter: blur(120px);
+  opacity: 0.16;
   z-index: 0;
   animation: glow-drift 18s ease-in-out infinite alternate;
 }
 
-.hero-glow span:nth-child(1) { width: 420px; height: 420px; background: #f26b4f; top: -120px; left: 8%; }
-.hero-glow span:nth-child(2) { width: 360px; height: 360px; background: #ffb199; top: 40px; right: 6%; animation-delay: -6s; }
-.hero-glow span:nth-child(3) { width: 300px; height: 300px; background: #e3402a; bottom: -160px; left: 42%; opacity: 0.2; animation-delay: -12s; }
+.hero-glow span:nth-child(1) { width: 900px; height: 620px; background: #f26b4f; top: -260px; left: -12%; }
+.hero-glow span:nth-child(2) { width: 820px; height: 600px; background: #ff9a80; top: -120px; right: -14%; animation-delay: -6s; }
+.hero-glow span:nth-child(3) { width: 700px; height: 420px; background: #e3402a; bottom: -220px; left: 30%; opacity: 0.08; animation-delay: -12s; }
 
 @keyframes glow-drift {
   0% { transform: translate(0, 0) scale(1); }

@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/favicon-180.png">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,11 +51,24 @@
   <main id="top">
 
     <section class="hero">
+      <div class="hero-glow" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-float" aria-hidden="true">
+        <img src="assets/posts/post-03.webp?v=1" alt="" class="float-card fc-1">
+        <img src="assets/posts/post-15.webp?v=1" alt="" class="float-card fc-2">
+        <img src="assets/posts/post-07.webp?v=1" alt="" class="float-card fc-3">
+        <img src="assets/posts/post-17.webp?v=1" alt="" class="float-card fc-4">
+      </div>
       <div class="container hero-inner">
         <h1>Wir finden die Deals.<br>Du machst die <span class="accent-script">Marge</span>.</h1>
         <p class="hero-text">Wir haben Custom-Monitore für eBay, Kaufland und Amazon und suchen zusätzlich manuell nach Deals. Sobald sich einer lohnt, posten wir ihn direkt im Discord. Die Gruppe hat aktuell weniger als 15 Mitglieder, und das soll auch so bleiben.</p>
         <div class="hero-actions">
           <a class="button" href="#pricing">Jetzt Mitglied werden</a>
+          <a class="button button-ghost" href="#deals">Deals ansehen</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">&lt;&nbsp;<span data-count="15">15</span></span><span class="stat-label">Mitglieder</span></div>
+          <div class="stat"><span class="stat-num"><span data-count="24">24</span>/7</span><span class="stat-label">Monitore aktiv</span></div>
+          <div class="stat"><span class="stat-num" data-count="3">3</span><span class="stat-label">Marktplätze</span></div>
         </div>
       </div>
     </section>
@@ -187,6 +200,31 @@
               <p>Ob eBay, Kaufland oder ein anderer Marktplatz, du entscheidest, wo und wie du verkaufst.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feed" class="section feed">
+      <div class="section-divider"></div>
+      <div class="container feed-grid">
+        <div class="feed-copy reveal">
+          <p class="section-label">Live aus dem Discord</p>
+          <h2>Ein Deal, alles drin. Du musst nur noch <span class="accent-script">kaufen</span>.</h2>
+          <ul class="feed-points">
+            <li><strong>Einkauf und Verkauf auf einen Blick</strong><span>Du siehst sofort, was hängen bleibt.</span></li>
+            <li><strong>Direkte Links</strong><span>Zum Produkt und zu den verkauften Angeboten auf eBay.</span></li>
+            <li><strong>Kurze Einschätzung</strong><span>Wie schnell es weggeht und worauf du achten musst.</span></li>
+          </ul>
+        </div>
+        <div class="discord reveal" aria-label="Beispiel eines Deal-Posts im FlipUp-Discord">
+          <div class="discord-head">
+            <span class="discord-hash">#</span>
+            <span class="discord-channel">deals</span>
+            <span class="discord-topic">Alle Deals in Echtzeit</span>
+          </div>
+          <div class="discord-feed" id="discord-feed"></div>
+          <div class="discord-typing" id="discord-typing"><span class="dots"><i></i><i></i><i></i></span> FlipUp schreibt gerade …</div>
+          <div class="discord-input">Nachricht an #deals</div>
         </div>
       </div>
     </section>
@@ -575,5 +613,91 @@
     }
   </script>
 
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Count-up for hero stats
+      var counters = document.querySelectorAll('[data-count]');
+      function runCount(el) {
+        var target = parseInt(el.dataset.count, 10), start = null, dur = 1400;
+        function step(t) {
+          if (!start) start = t;
+          var p = Math.min((t - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      }
+      if (!reduce) counters.forEach(runCount);
+
+      // Discord feed
+      var feed = document.getElementById('discord-feed');
+      var typing = document.getElementById('discord-typing');
+      if (!feed) return;
+      var deals = [
+        { t: 'Philips Haarschneider 9000', img: 3, buy: 35, sell: 70, src: 'Kaufland', note: 'Geht schnell weg, nur originalverpackt verkaufen.' },
+        { t: 'Russell Hobbs Toaster', img: 9, buy: 38, sell: 70, src: 'Kaufland', note: 'Stabile Nachfrage, gut für den Einstieg.' },
+        { t: 'Samsung Fit Plus 256 GB', img: 17, buy: 42, sell: 80, src: 'eBay', note: 'Klein, leicht, günstig im Versand.' },
+        { t: 'Einhell Nass- und Trockensauger', img: 4, buy: 25, sell: 60, src: 'Kaufland', note: 'Sperriger Versand, Marge trotzdem top.' },
+        { t: 'HP OfficeJet Drucker', img: 7, buy: 83, sell: 120, src: 'eBay', note: 'Limitiert, schnell sein lohnt sich.' },
+        { t: 'Leifheit Bodenwischer Profi XL', img: 19, buy: 12, sell: 30, src: 'Kaufland', note: 'Mehrere Stück möglich, verkauft sich laufend.' },
+        { t: 'Tefal Pfanne', img: 5, buy: 17, sell: 35, src: 'Kaufland', note: 'Kleiner Einsatz, sicherer Flip.' },
+        { t: 'Saugroboter mit Station', img: 15, buy: 399, sell: 550, src: 'eBay', note: 'Höherer Einsatz, dafür richtig Marge.' }
+      ];
+      var i = 0, clock = 14 * 60 + 2;
+      function msg(d) {
+        var el = document.createElement('div');
+        el.className = 'dmsg';
+        clock += 4 + (i * 3) % 7;
+        var hh = Math.floor(clock / 60) % 24, mm = clock % 60;
+        var time = 'Heute um ' + hh + ':' + (mm < 10 ? '0' : '') + mm;
+        var num = d.img < 10 ? '0' + d.img : '' + d.img;
+        el.innerHTML =
+          '<img class="dmsg-avatar" src="assets/logo.png" alt="">' +
+          '<div class="dmsg-body">' +
+            '<div class="dmsg-meta"><b>FlipUp</b><span class="dmsg-tag">BOT</span><span class="dmsg-time">' + time + '</span></div>' +
+            '<div class="dembed">' +
+              '<div class="dembed-main">' +
+                '<div class="dembed-title">' + d.t + '</div>' +
+                '<div class="dembed-fields">' +
+                  '<div><span>Einkauf</span><b>' + d.buy + ' €</b></div>' +
+                  '<div><span>Verkauf</span><b>' + d.sell + ' €</b></div>' +
+                  '<div><span>Marge</span><b class="up">+' + (d.sell - d.buy) + ' €</b></div>' +
+                '</div>' +
+                '<div class="dembed-note">' + d.note + '</div>' +
+                '<div class="dembed-links"><span>Produkt</span> | <span>eBay verkauft</span> | <span>' + d.src + '</span></div>' +
+              '</div>' +
+              '<div class="dembed-thumb"><img src="assets/posts/post-' + num + '.webp?v=1" alt=""></div>' +
+            '</div>' +
+          '</div>';
+        return el;
+      }
+      function push(animate) {
+        var el = msg(deals[i % deals.length]);
+        i++;
+        if (animate) el.classList.add('dmsg-in');
+        feed.appendChild(el);
+        while (feed.children.length > 4) feed.removeChild(feed.firstChild);
+      }
+      push(false); push(false);
+      if (reduce) return;
+
+      var running = false;
+      function loop() {
+        typing.classList.add('show');
+        setTimeout(function () {
+          typing.classList.remove('show');
+          push(true);
+          setTimeout(loop, 2600);
+        }, 1400);
+      }
+      var fio = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !running) { running = true; loop(); }
+      }, { threshold: 0.3 });
+      fio.observe(feed);
+    })();
+  </script>
 </body>
 </html>
